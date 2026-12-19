@@ -1,157 +1,103 @@
-# Pac-Man Intelligent Agents (Single-File Project)
 
-This project contains a grid-based Pac-Man environment with multiple AI agents, GUI play, and headless evaluation tools.
+# Intelligent Agents Simulation
 
-Main implementation: `Pacman.py`
+An academic project developed for the COMP4105 Designing Intelligent Agents module at the University of Nottingham.
 
-## Features
-
-- GUI mode using Pygame
-- Headless evaluation mode across multiple agents and difficulties
-- Agent comparison metrics (score, steps, win rate)
-- Plot generation for experiment results
-- Per-agent CSV export for reporting
+This project investigates autonomous decision-making strategies within a grid-based simulation environment, comparing classical search algorithms, heuristic approaches and reinforcement learning under varying difficulty conditions.
 
 ## Implemented Agents
 
-- random
-- bfs
-- astar
-- rule
-- expectimax
-- qlearning
-- master
+- Random baseline
+- Breadth-First Search (BFS)
+- A* Search
+- Rule-Based Agent
+- Expectimax Agent
+- Q-Learning Agent
+- Master Heuristic Agent
 
-## Requirements
+## Technologies
 
-Install dependencies from `requirements.txt`:
+- Python
+- Pygame
+- Matplotlib
+- Reinforcement Learning
+- Search Algorithms
 
-```bash
-python -m pip install -r requirements.txt
-```
+## Key Features
 
-Pinned versions currently used:
+- Interactive graphical simulation
+- Seven autonomous decision-making agents
+- Four configurable difficulty levels
+- Automated headless evaluation
+- Score, steps and win-rate analysis
+- CSV result export
+- Performance comparison visualisations
 
-- pygame==2.6.1
-- matplotlib==3.10.9
+## Installation
 
-## Quick Start (Step-by-Step)
-
-1. Go to project folder:
-
-```bash
-cd /Users/adityaraj/Desktop/20804661_Pacman_Code
-```
-
-2. Create virtual environment (first time only):
+Open the project folder in VS Code and create a virtual environment:
 
 ```bash
 python3 -m venv .venv
-```
-
-3. Activate virtual environment:
-
-```bash
 source .venv/bin/activate
+pip install -r requirements.txt
 ```
 
-4. Install dependencies:
+## Run the Simulation
 
 ```bash
-python -m pip install -r requirements.txt
+python Pacman.py --gui --agent master --difficulty easy
 ```
 
-5. Run the game:
+Supported difficulty levels:
+
+- Easy
+- Normal
+- Hard
+- Expert
+
+Other agents can be selected using the `--agent` argument.
+
+## Run Automated Evaluation
 
 ```bash
-python Pacman.py
+python Pacman.py --eval --difficulties easy,normal,hard,expert --plots --episodes 3 --q-train-episodes 120 --train-q --q-table pacman_results/q_table.pkl --output-dir pacman_results
 ```
 
-## Run (GUI)
+This evaluates seven agents across four difficulty levels, with three episodes per agent and difficulty, producing 84 evaluation episodes.
+
+Generated results and visualisations are saved in the `pacman_results/` directory.
+
+## Experimental Results
+
+The repository includes `pacman_agent_results.csv`, containing 84 observations from the original exploratory evaluation.
+
+The evaluation compares:
+
+- Agent scores
+- Number of steps
+- Win rates
+- Cumulative rewards
+- Remaining objectives
+
+Generate overall score and step comparison plots from the included results:
 
 ```bash
-python Pacman.py
+python generate_plots.py
 ```
 
-Supported difficulties:
+## Limitations
 
-- easy
-- normal
-- hard
-- expert
+The simulation uses simplified environmental dynamics and a limited number of evaluation episodes. Q-learning performance depends on state representation, reward design and training duration.
 
-Set difficulty at launch:
+The experimental findings are specific to this simulation and should not be interpreted as general evidence of agent performance.
 
-```bash
-python Pacman.py --gui --difficulty easy
-python Pacman.py --gui --difficulty hard
-python Pacman.py --gui --difficulty expert
-```
+## Academic Context
 
-In-GUI controls for difficulty (live switch):
+Developed as part of the MSc Computer Science (Artificial Intelligence) programme at the University of Nottingham.
 
-- `E` -> easy
-- `N` -> normal
-- `H` -> hard
-- `X` -> expert
+Module: COMP4105 Designing Intelligent Agents.
 
-Optional examples:
+Author: Aditya Raj
 
-```bash
-python Pacman.py --gui --agent master --difficulty normal
-python Pacman.py --gui --agent expectimax --difficulty hard
-```
-
-## Run Evaluation + Plots
-
-```bash
-python Pacman.py --eval --plots --episodes 8 --q-train-episodes 120 --output-dir .
-```
-
-Evaluate all four difficulties explicitly:
-
-```bash
-python Pacman.py --eval --difficulties easy,normal,hard,expert --plots --episodes 8 --q-train-episodes 120 --output-dir .
-```
-
-This produces:
-
-- `pacman_agent_results.csv`
-- difficulty-wise plot files (score/steps boxplots and win-rate charts)
-
-## Existing Output Artifacts in This Workspace
-
-### Overall comparison plots
-
-- `boxplot_score.png`
-- `boxplot_steps.png`
-- `plot_Score.png`
-- `plot_Steps.png`
-
-### Difficulty-wise plots
-
-- `score_boxplot_easy.png`
-- `score_boxplot_normal.png`
-- `score_boxplot_hard.png`
-- `steps_boxplot_easy.png`
-- `steps_boxplot_normal.png`
-- `steps_boxplot_hard.png`
-- `win_rate_easy.png`
-- `win_rate_normal.png`
-- `win_rate_hard.png`
-
-### Result CSV files
-
-- `pacman_agent_results.csv`
-- `results_astar.csv`
-- `results_bfs.csv`
-- `results_expectimax.csv`
-- `results_master.csv`
-- `results_qlearning.csv`
-- `results_random.csv`
-- `results_rule.csv`
-
-## Notes
-
-- `output.log` exists as an empty placeholder log file.
-- `q_table.pkl` stores the Q-learning table.
+This project is an educational simulation for studying intelligent-agent behaviour and is not affiliated with the original commercial game.
