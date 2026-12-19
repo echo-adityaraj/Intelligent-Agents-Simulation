@@ -1,0 +1,13 @@
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+__MACOSX/
+._*
+.vscode/
+*.log
+q_table.pkl
+pacman_results/
+results_*.csv
+*.png
